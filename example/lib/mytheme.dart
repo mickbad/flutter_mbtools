@@ -1,7 +1,7 @@
 ///
 /// classe de gestion d'un thème via Riverpod
 ///
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mbtools/mbtools.dart';
 

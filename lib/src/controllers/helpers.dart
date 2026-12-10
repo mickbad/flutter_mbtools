@@ -8,8 +8,9 @@ import 'dart:math';
 
 import 'package:another_flushbar/flushbar.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' as flutter;
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:mbtools/mbtools.dart';
@@ -1285,7 +1286,7 @@ class ToolsHelpers {
       description = const Text("Merci de votre action");
     }
 
-    // toast
+    // package toastification
     final ToastificationItem toast = toastification.show(
       context: context,
       type: localFlashType,
@@ -1321,7 +1322,7 @@ class ToolsHelpers {
           spreadRadius: 0,
         ),
       ],
-      progressBarTheme: ProgressIndicatorThemeData(
+      progressBarTheme: flutter.ProgressIndicatorThemeData(
         color: flashColor,
         linearTrackColor: flashColor.withValues(alpha: 0.2),
         linearMinHeight: 2,

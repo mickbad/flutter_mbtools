@@ -1,15 +1,19 @@
 name: mbtools
 description: "Ensemble d'outils dart/flutter."
-version: 1.2.26+4
+version: 1.2.27+1
 homepage: https://www.ricochets.dev
 
 environment:
-  sdk: ^3.10.0
+  sdk: '>=3.13.0 <4.0.0'
   flutter: ">=3.35.0"
 
 dependencies:
   flutter:
     sdk: flutter
+
+  # design de l'application
+  cupertino_ui: ^1.1.8
+  material_ui: ^1.13.0
 
   # gestion de l'application
   connectivity_plus: ^7.3.2
@@ -17,7 +21,7 @@ dependencies:
   device_info_plus: ^13.3.0
   path_provider: ^2.1.6
   markdown: ^7.3.1
-  wakelock_plus: ^1.8.0
+  wakelock_plus: ^1.8.2
 
   # markdown
   # STOPPED : TODO Change this very soon
@@ -45,7 +49,7 @@ dependencies:
       path: motion
 
   glassmorphism_ui: ^0.3.0
-  flutter_slidable: ^4.0.3
+  flutter_slidable: ^5.2.0
   pinput: ^7.0.0
 
   # gestion de la fenêtre
@@ -70,13 +74,13 @@ dependencies:
 
   # outils design/utilitaire
   share_plus: ^13.3.1
-  file_picker: ^13.3.0
+  file_picker: ^13.6.1
 #    git:
 #      url: https://github.com/miguelpruivo/flutter_file_picker.git
 
-  flutter_file_dialog: ^3.3.3
+  flutter_file_dialog: ^3.3.6
   slug_it: ^0.0.1
-  pasteboard: ^0.6.0
+  pasteboard: ^0.6.2
 #  pasteboard:
 #    git:
 #      url: https://github.com/MixinNetwork/flutter-plugins.git
@@ -88,6 +92,7 @@ dependencies:
   # just_audio_windows: ^0.2.2
   # just_audio_mpv: ^0.1.7 # TODO : voir https://pub.dev/packages/just_audio_media_kit please !!!!!!
 
+  path: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -46,7 +46,7 @@ class _HomePageState extends State<HomePage> {
  */
 
 /// importation
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matomo_tracker/matomo_tracker.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 

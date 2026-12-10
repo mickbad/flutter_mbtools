@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart' show Size;
+import 'package:material_ui/material_ui.dart' show Size;
 // import 'package:flutter/foundation.dart' show kIsWeb;
 
 import 'package:pref/pref.dart';

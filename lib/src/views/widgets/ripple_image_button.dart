@@ -23,7 +23,7 @@ library ripple_image_button;
     SOFTWARE.
  * */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [RippleImageButton]
 /// required parameters are [_image], [_onTap]

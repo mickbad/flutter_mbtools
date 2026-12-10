@@ -2,26 +2,20 @@ PODS:
   - flutter_desktop_sleep (0.0.1):
     - FlutterMacOS
   - FlutterMacOS (1.0.0)
-  - local_notifier (0.1.0):
-    - FlutterMacOS
 
 DEPENDENCIES:
   - flutter_desktop_sleep (from `Flutter/ephemeral/.symlinks/plugins/flutter_desktop_sleep/macos`)
   - FlutterMacOS (from `Flutter/ephemeral`)
-  - local_notifier (from `Flutter/ephemeral/.symlinks/plugins/local_notifier/macos`)
 
 EXTERNAL SOURCES:
   flutter_desktop_sleep:
     :path: Flutter/ephemeral/.symlinks/plugins/flutter_desktop_sleep/macos
   FlutterMacOS:
     :path: Flutter/ephemeral
-  local_notifier:
-    :path: Flutter/ephemeral/.symlinks/plugins/local_notifier/macos
 
 SPEC CHECKSUMS:
   flutter_desktop_sleep: 73f50395cd890bd52826c69451d1bab02b89a5f9
   FlutterMacOS: c232990155153907050900a2e175c7773903ba4e
-  local_notifier: ebf072651e35ae5e47280ad52e2707375cb2ae4e
 
 PODFILE CHECKSUM: f0c21717cb7ee9112f915044c74bfceb5b12e02a
 

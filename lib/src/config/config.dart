@@ -4,7 +4,7 @@
 ///
 import 'dart:io';
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_desktop_sleep/flutter_desktop_sleep.dart';
 import 'package:mbtools/src/views/components/windows_app_caption.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';

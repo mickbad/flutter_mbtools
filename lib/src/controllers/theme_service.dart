@@ -111,7 +111,7 @@ class MainApp extends StatelessWidget {
 
 */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mbtools/mbtools.dart';
 
 const appThemeConfigKey = "theme_colors";

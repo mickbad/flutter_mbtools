@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mbtools/mbtools.dart';
-import 'package:mbnotificationtools/mbnotificationtools.dart';
+// import 'package:mbnotificationtools/mbnotificationtools.dart';
 import 'package:mbtools_display/mytheme.dart';
 
 const appName = "mbTools Sample";
@@ -74,6 +74,7 @@ Future main() async {
   ///
   /// Configuration des notifications desktop
   ///
+  /*
   await DesktopNotifications.initNotificationSystem();
   Future.delayed(const Duration(seconds: 5), () async {
     // affichage d'une notification système
@@ -100,6 +101,8 @@ Future main() async {
     ToolsConfigApp.logger.i(
         "Config: mypassword: ${ToolsConfigApp.preferences.get("mypassword")}");
   });
+
+   */
 
   ///
   /// Configuration de la mise à jour de l'application
@@ -684,6 +687,11 @@ This is a paragraph.
           ),
           onTap: () {
             SoundFx.playUserConnected();
+            ToolsHelpers.toastMeWarning(
+              context: context,
+              message: "Only a warning!",
+              showTitle: false,
+            );
           },
         ),
         MenuButtonItem(
