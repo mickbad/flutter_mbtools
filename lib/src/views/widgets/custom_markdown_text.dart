@@ -3,7 +3,7 @@
 ///
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:markdown/markdown.dart' as md;
 
 import '../../config/config.dart';
@@ -18,7 +18,7 @@ class CustomMarkdownText extends StatelessWidget {
     this.includeAutoSuffix = true,
     this.includeAutoMarkerSection = true,
     this.wrapAlignment = WrapAlignment.spaceEvenly,
-    this.useAutoScrollText = true,
+    this.useAutoScrollText = false,
     this.padding = EdgeInsets.zero,
     super.key,
   });
@@ -135,6 +135,39 @@ class CustomMarkdownText extends StatelessWidget {
 
       // justification du texte
       textAlign: wrapAlignment,
+
+      // styles repris du thème material_ui
+      listBullet: Theme.of(context).textTheme.bodyMedium,
+      tableBody: Theme.of(context).textTheme.bodyMedium,
+      tableHead: Theme.of(context)
+          .textTheme
+          .bodyMedium
+          ?.copyWith(fontWeight: FontWeight.w600),
+      blockquote: Theme.of(context).textTheme.bodyMedium,
+      checkbox: Theme.of(context)
+          .textTheme
+          .bodyMedium
+          ?.copyWith(color: Theme.of(context).colorScheme.primary),
+      code: Theme.of(context).textTheme.bodyMedium?.copyWith(
+        fontFamily: 'monospace',
+        fontSize:
+        (Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14) * 0.85,
+        backgroundColor:
+        Theme.of(context).colorScheme.surfaceContainerHighest,
+      ),
+      codeblockDecoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(2),
+      ),
+      blockquoteDecoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(3),
+      ),
+      horizontalRuleDecoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(width: 5, color: Theme.of(context).dividerColor),
+        ),
+      ),
     );
 
     ///

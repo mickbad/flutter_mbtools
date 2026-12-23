@@ -1095,10 +1095,12 @@ class UpdateDownloadResults {
       await Future.delayed(delayQuit ?? const Duration(seconds: 2));
 
       ToolsConfigApp.logger.i("[AppUpdateChecker] Quit software after execute update!");
-      await windowManager.close();
 
-      // failback ?
-      Future<void>.delayed(Duration.zero, () {
+      // demande de fermeture de la fenêtre
+      WindowManager.instance.getCurrent()?.close();
+
+      // filet de sécurité si l'application tourne encore
+      Future<void>.delayed(const Duration(milliseconds: 500), () {
         exit(0);
       });
     }

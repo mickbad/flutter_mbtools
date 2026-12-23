@@ -1,6 +1,6 @@
 name: mbtools
 description: "Ensemble d'outils dart/flutter."
-version: 1.2.27+1
+version: 1.2.28+1
 homepage: https://www.ricochets.dev
 
 environment:
@@ -13,20 +13,18 @@ dependencies:
 
   # design de l'application
   cupertino_ui: ^1.1.8
-  material_ui: ^1.13.0
+  material_ui: ^1.14.0
 
   # gestion de l'application
   connectivity_plus: ^7.3.2
   package_info_plus: ^10.2.2
   device_info_plus: ^13.3.0
-  path_provider: ^2.1.6
-  markdown: ^7.3.1
+  path_provider: ^2.1.7
+  markdown: ^7.4.0
   wakelock_plus: ^1.8.2
 
   # markdown
-  # STOPPED : TODO Change this very soon
-  flutter_markdown: ^0.7.7+1
-  # markdown_widget: ^2.3.2+8
+  flutter_markdown_plus: ^1.1.0
 
   # gestion des données
   shared_preferences: ^2.5.6
@@ -53,20 +51,22 @@ dependencies:
   pinput: ^7.0.0
 
   # gestion de la fenêtre
-  window_manager: ^0.5.2
+  window_manager: ^0.7.2
   another_flushbar: ^2.2.4
   windows_taskbar: ^1.1.2
+  nativeapi: ^0.6.3   # pour Application (badge)
 
   # gestion de la sortie de veille
   # working with Windows 10 : https://github.com/bikram0000/flutter_desktop_sleep/issues/3
-  flutter_desktop_sleep: ^0.0.2
+  # DISABLED
+  # flutter_desktop_sleep: ^0.0.2
 
   # localisation
   intl: any
 
   # network
   url_launcher: ^6.3.3
-  http: ^1.6.0
+  http: ^1.7.0
   fetch_client: ^1.2.1
 
   # notifications
@@ -74,11 +74,11 @@ dependencies:
 
   # outils design/utilitaire
   share_plus: ^13.3.1
-  file_picker: ^13.6.1
+  file_picker: ^13.6.3
 #    git:
 #      url: https://github.com/miguelpruivo/flutter_file_picker.git
 
-  flutter_file_dialog: ^3.3.6
+  flutter_file_dialog: ^3.3.8
   slug_it: ^0.0.1
   pasteboard: ^0.6.2
 #  pasteboard:

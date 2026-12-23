@@ -5,10 +5,12 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_desktop_sleep/flutter_desktop_sleep.dart';
+// import 'package:flutter_desktop_sleep/flutter_desktop_sleep.dart';
 import 'package:mbtools/src/views/components/windows_app_caption.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
+import 'package:nativeapi/nativeapi.dart' show Application;
 import 'package:window_manager/window_manager.dart';
+// import 'package:window_manager/legacy.dart';
 import 'package:windows_taskbar/windows_taskbar.dart';
 
 import "../controllers/controllers.dart";
@@ -222,6 +224,9 @@ class ToolsConfigApp {
       return;
     }
 
+    throw Exception("deprecated swift package manager");
+
+    /*
     FlutterDesktopSleep flutterDesktopSleep = FlutterDesktopSleep();
     flutterDesktopSleep.setWindowSleepHandler((String? s) async {
       // log
@@ -248,6 +253,8 @@ class ToolsConfigApp {
         }
       }
     });
+
+     */
   }
 
   ///
@@ -263,7 +270,7 @@ class ToolsConfigApp {
   ///
   /// Gestion de la fenêtre desktop de l'application
   ///
-  static Future<WindowManager?> configureDesktopWindow({
+  static Future<Window?> configureDesktopWindow({
     required String appName,
     Color backgroundColor = Colors.transparent,
     String? setIconAppBadgeText,
@@ -277,7 +284,7 @@ class ToolsConfigApp {
       return null;
     }
 
-    // check de la précense des préférences
+    // check de la présence des préférences
     preferences.isReady;
 
     // initialisation
@@ -288,42 +295,43 @@ class ToolsConfigApp {
         );
     logger.d("Application initialSize: $prefInitialSize");
 
-    // Must add this line.
-    await windowManager.ensureInitialized();
+    // fenêtre
+    final window = WindowManager.instance.getCurrent();
+    if (window == null) {
+      logger.w("Aucune fenêtre disponible");
+      return null;
+    }
 
-    // initialisation de la fenêtre
-    WindowOptions windowOptions = WindowOptions(
-      size: prefInitialSize,
-      minimumSize: minimumSize ?? appDesktopWindowMinimalSize,
-      maximumSize: maximumSize,
-      center: true,
-      backgroundColor: backgroundColor,
-      skipTaskbar: false,
+    // configuration (tout est synchrone désormais)
+    window.titleBarStyle = isShowTitleBar ? TitleBarStyle.normal : TitleBarStyle.hidden;
+    window.isWindowControlButtonsVisible = true;
+    window.title = appName;
+    window.backgroundColor = backgroundColor.toNative();
+    window.isVisibleInTaskbar = true; // ex skipTaskbar: false
 
-      // (Platform.isLinux) ? TitleBarStyle.normal : TitleBarStyle.hidden,
-      titleBarStyle:
-          (isShowTitleBar) ? TitleBarStyle.normal : TitleBarStyle.hidden,
+    // dimensions : les limites d'abord, puis la taille, puis le centrage
+    window.minimumSize = (minimumSize ?? appDesktopWindowMinimalSize).toNative();
+    if (maximumSize != null) {
+      window.maximumSize = maximumSize.toNative();
+    }
+    window.setSize(prefInitialSize.toNative(), false);
+    window.center();
 
-      windowButtonVisibility: true,
-      title: appName,
-    );
+    if (Platform.isLinux) {
+      window.isResizable = true;
+    }
 
-    windowManager.waitUntilReadyToShow(windowOptions, () async {
-      await windowManager.show();
-      await windowManager.focus();
+    // affichage
+    window.show();
+    window.focus();
 
-      if (Platform.isLinux) {
-        windowManager.setResizable(true);
-      }
-
-      // mise en place d'un badge sur l'icône de l'application
-      if (setIconAppBadgeText != null) {
-        setDesktopIconAppBadge(text: setIconAppBadgeText);
-      }
-    });
+    // mise en place d'un badge sur l'icône de l'application
+    if (setIconAppBadgeText != null) {
+      setDesktopIconAppBadge(text: setIconAppBadgeText);
+    }
 
     // retour de la fenêtre
-    return windowManager;
+    return window;
   }
 
   ///
@@ -350,7 +358,7 @@ class ToolsConfigApp {
   ///
   static void setDesktopWindowsSize({
     required Size size,
-    WindowManager? window,
+    Window? window,
     void Function(Size)? onChangeWindowSize,
   }) {
     // exclusion des plateformes mobile
@@ -370,9 +378,12 @@ class ToolsConfigApp {
     }
 
     // application de la taille de la fenêtre
-    Future.delayed(const Duration(milliseconds: 100), () async {
-      WindowManager app = window ?? windowManager;
-      await app.setSize(Size(width, height), animate: true);
+    Future.delayed(const Duration(milliseconds: 100), () {
+      final app = window ?? WindowManager.instance.getCurrent();
+      if (app == null) return;
+
+      // animate = true
+      app.setSize(Size(width, height).toNative(), true);
 
       // post traitement
       _onChangeDesktopWindowSize(
@@ -399,8 +410,8 @@ class ToolsConfigApp {
     if (Platform.isLinux) {
       return;
     } else if (Platform.isMacOS) {
-      // affichage du badge
-      (window ?? windowManager).setBadgeLabel(text);
+      // affichage du badge ("" le retire)
+      Application.instance.setBadgeLabel(text);
     } else if (Platform.isWindows) {
       // chemin de l'icône à afficher dans la barre de tâche Windows
       String? pathIco;
@@ -493,7 +504,17 @@ class ToolsConfigApp {
         // Contenu de la fenêtre
         body,
 
-        // affichage des icônes de navigation
+        // bande en haut pour déplacer la fenêtre à la souris
+        if (isDesktopApplication)
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 32,
+            child: DragToMoveArea(child: SizedBox.expand()),
+          ),
+
+        // affichage des icônes de navigation (au-dessus, donc cliquables)
         const WindowsAppCaption(),
       ],
     );
